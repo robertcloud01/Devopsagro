@@ -1,0 +1,33 @@
+# DevOpsAgro
+
+Central de operações agrícolas em português para acompanhar equipe, máquinas, ordens de trabalho, abastecimentos, cargas, pesagem, vistorias e margem por talhão. O cenário de demonstração usa dados fictícios e persiste as alterações no navegador.
+
+## Executar a demonstração
+
+A pasta `dist/` contém a aplicação pronta, as fotografias, os recursos visuais e o caderno do fundador. Com Python 3 instalado, rode na raiz do projeto:
+
+```sh
+python -m http.server 8000 --directory dist
+```
+
+Abra **http://localhost:8000**. O caderno está em **/caderno.pdf** e **/caderno.html**.
+
+## Desenvolver
+
+Use Node.js 22 ou superior. Instale as dependências travadas e gere o bundle de interface:
+
+```sh
+npm ci
+npm run build
+node --test test/*.cjs
+```
+
+O modelo operacional está em `dist/model.js`. A navegação e os fluxos de registro estão em `dist/app.js`. Os componentes animados são mantidos em `src/`. A representação no Canvas usa dados do cenário. GPS, meteorologia, ponto oficial e autenticação multiusuário são integrações futuras.
+
+## Conferir o cenário
+
+No estado inicial, abra Cargas e pesagem e confirme 24.000 kg na CG-002. A produção confirmada passa de 470 para 870 sacas de 60 kg. A regra de margem inclui frete, combustível, mão de obra, oficina e demais custos demonstrativos.
+
+## Fotografias e componentes
+
+Os autores, fontes e licenças das fotos estão em [Créditos fotográficos](dist/photos/creditos.html). As imagens representam categorias de equipamento. Consulte também as licenças dos componentes de terceiros antes de redistribuir.

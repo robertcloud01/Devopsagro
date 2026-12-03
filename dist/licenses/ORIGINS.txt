@@ -1,0 +1,8 @@
+DevOpsAgro, interface de frota
+React Bits CountUp — David Haz. Componente integrado ao produto.
+Fonte: https://github.com/DavidHDev/react-bits/blob/5427a690fb5f489113f83cbfbde0f29e7f345e0c/src/content/TextAnimations/CountUp/CountUp.jsx
+Licença: ReactBits.txt (MIT + Commons Clause).
+O componente original usa motion/react. O build resolve esse import para framer-motion, que fornece as APIs utilizadas.
+GSAP 3.13.0: https://gsap.com/standard-license/ — licença padrão do fornecedor.
+React e React DOM 19.2.0, Framer Motion 12.23.24: avisos MIT nos arquivos desta pasta.
+As fotografias ilustram as categorias do catálogo demonstrativo.
