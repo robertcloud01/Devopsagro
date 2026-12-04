@@ -31,3 +31,9 @@ No estado inicial, abra Cargas e pesagem e confirme 24.000 kg na CG-002. A produ
 ## Fotografias e componentes
 
 Os autores, fontes e licenças das fotos estão em [Créditos fotográficos](dist/photos/creditos.html). As imagens representam categorias de equipamento. Consulte também as licenças dos componentes de terceiros antes de redistribuir.
+
+## Área autenticada
+
+Abra `/fazenda.html` para criar uma conta ou entrar na sua fazenda. A aplicação usa Supabase Auth e o banco do projeto Devopsagro. Proprietários cadastram máquinas, gerenciam integrantes e definem limites por mês e centro de custo. Integrantes consultam a frota das fazendas às quais estão vinculados. As políticas no banco controlam essas permissões.
+
+A configuração pública está em `src/project.json`. A migração aplicada está em `supabase/migrations/`. Para hospedar em outro domínio, inclua a URL de retorno de autenticação na configuração do Supabase. A demonstração em `/index.html` usa dados locais.
