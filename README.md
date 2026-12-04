@@ -22,7 +22,7 @@ npm run build
 node --test test/*.cjs
 ```
 
-O modelo operacional está em `dist/model.js`. A navegação e os fluxos de registro estão em `dist/app.js`. Os componentes animados são mantidos em `src/`. A representação no Canvas usa dados do cenário. GPS, meteorologia, ponto oficial e autenticação multiusuário são integrações futuras.
+O modelo operacional está em `dist/model.js`. A navegação e os fluxos de registro estão em `dist/app.js`. Os componentes animados são mantidos em `src/`. A representação no Canvas usa dados do cenário. GPS, meteorologia e ponto oficial são integrações futuras. A autenticação multiusuário está disponível na área Minha fazenda.
 
 ## Conferir o cenário
 
@@ -36,4 +36,8 @@ Os autores, fontes e licenças das fotos estão em [Créditos fotográficos](dis
 
 Abra `/fazenda.html` para criar uma conta ou entrar na sua fazenda. A aplicação usa Supabase Auth e o banco do projeto Devopsagro. Proprietários cadastram máquinas, gerenciam integrantes e definem limites por mês e centro de custo. Integrantes consultam a frota das fazendas às quais estão vinculados. As políticas no banco controlam essas permissões.
 
-A configuração pública está em `src/project.json`. A migração aplicada está em `supabase/migrations/`. Para hospedar em outro domínio, inclua a URL de retorno de autenticação na configuração do Supabase. A demonstração em `/index.html` usa dados locais.
+A configuração pública está em `src/project.json`. A migração aplicada está em `supabase/migrations/`. Para hospedar em outro domínio, inclua a URL de retorno de autenticação na configuração do Supabase. A demonstração em `/operacao.html` usa dados locais.
+
+## Auditoria da plataforma
+
+[Arquitetura atual, evolução multiempresa e critérios de aceite por fase](docs/arquitetura.md).

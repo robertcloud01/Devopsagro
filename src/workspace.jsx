@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {createClient} from '@supabase/supabase-js';
 import project from './project.json';
+import Connections from './connections';
 const db=createClient(project.url,project.key);
 const categories=['Colheitadeira','Trator','Caminhão','Adubadora','Pulverizador','Outro'];
 const centers=['Combustível','Oficina','Equipe','Frete','Insumos'];
@@ -22,7 +23,7 @@ function Dashboard({user}){
  <form onSubmit={submit(async v=>{await query(db.from('agro_machines').insert({farm_id:id,code:v.code.trim().toUpperCase(),category:v.category}));say('Máquina cadastrada.')})}><label>Prefixo<input name="code" required maxLength="24"/></label><label>Categoria<select name="category">{categories.map(x=><option key={x}>{x}</option>)}</select></label><button disabled={busy}>Cadastrar máquina</button></form>
  <h3>Orçamentos mensais</h3><ul>{detail.budgets.map(b=><li key={b.month+b.center}>{b.month.slice(0,7)} · {b.center} · {currency.format(b.amount)}</li>)}</ul><form onSubmit={submit(async v=>{await query(db.from('agro_budgets').upsert({farm_id:id,month:v.month+'-01',center:v.center,amount:Number(v.amount)},{onConflict:'farm_id,month,center'}));say('Limite salvo.')})}><label>Mês<input required name="month" type="month"/></label><label>Centro de custo<select name="center">{centers.map(x=><option key={x}>{x}</option>)}</select></label><label>Limite em reais<input required name="amount" type="number" min="0" max="999999999999.99" step=".01"/></label><button disabled={busy}>Salvar limite</button></form>
  <h3>Acesso da equipe</h3><p>Integrantes podem consultar a frota desta unidade.</p><ul>{detail.members.map(m=><li key={m.user_id}><code>{m.user_id}</code><button disabled={busy} onClick={()=>run(async()=>{await query(db.from('agro_members').delete().eq('farm_id',id).eq('user_id',m.user_id));refresh(v=>v+1);say('Acesso removido.')})}>Remover acesso</button></li>)}</ul>
- <form onSubmit={submit(async v=>{await query(db.from('agro_members').insert({farm_id:id,user_id:v.member.trim()}));say('Acesso concedido.')})}><label>Código do integrante<input required name="member" maxLength="36" minLength="36"/></label><button disabled={busy}>Adicionar integrante</button></form></>}</>}</section>}</>
+ <form onSubmit={submit(async v=>{await query(db.from('agro_members').insert({farm_id:id,user_id:v.member.trim()}));say('Acesso concedido.')})}><label>Código do integrante<input required name="member" maxLength="36" minLength="36"/></label><button disabled={busy}>Adicionar integrante</button></form></>}</>}</section>}{farm && owner && <Connections/>}</>
 }
 function App(){
  const [user,setUser]=useState(undefined),[message,say]=useState(''),[busy,lock]=useState(false),[signup,mode]=useState(false);

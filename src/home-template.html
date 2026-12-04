@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#093d37">
+<title>DevOpsAgro | Gestão de operações agrícolas</title>
+<meta name="description" content="Acompanhe máquinas, equipe, transporte e margem por talhão. Explore a fazenda demonstrativa e conheça o DevOpsAgro.">
+<script>
+(function () {
+ const previous = new Set(['diretoria','central','ordens','mapa','frota','equipe','abastecimento','cargas','vistorias','margem','simulador']);
+ const continueToModule=()=>{if(previous.has(location.hash.slice(1)))location.replace('operacao.html'+location.search+location.hash)};
+ continueToModule();window.addEventListener('hashchange',continueToModule);
+})();
+</script>
+<link rel="stylesheet" href="inicio.css">
+</head><body><div id="inicio"><!--PAGE--></div><script defer src="inicio.js"></script></body></html>
